@@ -1,0 +1,165 @@
+/******************** MOBIL ********************/
+/******************** MENU ********************/
+.menu {
+  display: none; /* skjult som standard på mobil */
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  flex-direction: column; /* lodret menu på mobil */
+  box-sizing: border-box;
+}
+
+.menu li {
+  margin: 0; /* fjern default margin */
+}
+
+.menu a {
+  display: block;
+  padding: 20px;
+  text-align: end;
+}
+
+/******************** HEADER ********************/
+header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background-color: white;
+  z-index: 10; /* sørg for at header ligger over indhold */
+}
+
+/******************** LOGO ********************/
+.logo img {
+  width: 250px;
+  height: auto;
+  border: none;
+  margin: 0 25px;
+  flex-shrink: 0;
+}
+
+/******************** MENU-IKONER ********************/
+.menu-icons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cart-button {
+  width: 23.5px;
+  height: 23.5px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+}
+
+.search-box input {
+  border: none;
+  border-bottom: 1px solid #333;
+  outline: none;
+  padding: 5px 0;
+  background: transparent;
+  width: 120px;
+}
+
+.search-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding-left: 5px;
+}
+
+.search-button img {
+  width: 20px;
+  height: 20px;
+}
+
+/******************** FOOTER ********************/
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  color: white;
+  padding: 2rem 4rem;
+  box-sizing: border-box;
+}
+
+/******************** DESKTOP ********************/
+@media screen and (min-width: 801px) {
+  .menu {
+    display: flex !important;
+    flex-direction: row;
+    align-items: center;
+    flex: 1; /* fylder hele pladsen mellem logo og evt. cart */
+    justify-content: space-between; /* jævnt fordelt */
+    gap: 0;
+  }
+
+  .menu li {
+    text-align: center; /* centrer hvert item */
+  }
+
+  .burger {
+    display: none; /* skjul burger på desktop */
+  }
+
+  /* tekst under billeder i galleri og new in sektion */
+  .tekst_web {
+    display: block;
+    text-align: center;
+    margin-top: 0.5rem;
+    font-family: merriweather, serif;
+    font-size: 1rem;
+  }
+
+  .billede_web {
+    display: block;
+  }
+
+  .billede:hover,
+  .billede_web:hover {
+    filter: brightness(1.2);
+    transform: scale(1.05);
+    filter: brightness(1.1);
+  }
+
+  .grid_1-1 {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(180px, 1fr)
+    ); /* produkter på række */
+    gap: 2rem; /* afstand mellem billeder */
+    align-items: start; /* billeder starter øverst */
+  }
+
+  .grid_1-3 {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(180px, 1fr)
+    ); /* kategorier på række */
+    gap: 2rem;
+    align-items: start; /* billeder starter øverst */
+  }
+  nav {
+    width: 100%;
+  }
+  .menu {
+    justify-content: flex-start;
+  }
+
+  .search-button svg:hover path {
+    stroke: rgb(255, 191, 0);
+  }
+
+  .send_button:hover {
+    background-color: rgb(255, 191, 0);
+    color: rgb(255, 255, 255);
+  }
+}

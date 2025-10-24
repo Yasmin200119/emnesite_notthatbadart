@@ -1,0 +1,436 @@
+/*************** Reset *********************/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/*************** GÆLDER ALLE/FLERE SIDER  ******************/
+
+/* bagrunndens gradient på alle sider */
+body {
+  background: linear-gradient(
+    180deg,
+    #820031,
+    #ff44bb,
+    #f33636,
+    #e58d00,
+    #707822,
+    #034432,
+    #062d3d,
+    #002198,
+    #0e1a74,
+    #1c1351
+  );
+}
+
+.hero_section h2 {
+  color: black;
+  background-color: white;
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 1.5rem;
+  font-family: merriweather, serif;
+}
+
+/* gælder alle h2 overskrifter */
+h2 {
+  color: rgb(255, 255, 255);
+  font-family: merriweather, serif;
+  font-size: 2rem;
+  font-weight: bold;
+  padding: 1rem 0.5rem;
+}
+
+/* gælder alle (p)aragraph tekster */
+p {
+  color: rgb(255, 255, 255);
+  font-family: merriweather, serif;
+  font-size: 1rem;
+  margin: 0.5rem 0;
+}
+
+/* gælder alle billeder med classen billede */
+.billede,
+.billede_web {
+  display: block;
+  border-color: white;
+  padding: 0.5rem;
+  max-width: 150px;
+  height: auto;
+  object-fit: contain;
+  background-color: white;
+}
+
+/* gælder alle dividers/streger) */
+.divider {
+  height: 0.5px;
+  background-color: #ffffff;
+  margin: 0.1rem;
+}
+
+/**************** styling af menu ******************/
+header {
+  background-color: rgb(255, 255, 255);
+  box-shadow: 0 20px 20px rgba(55, 55, 55, 0.1);
+}
+
+.menu a {
+  color: #000000;
+  text-decoration: none;
+  transition: color 0.3s;
+  font-family: "Chango", sans-serif;
+  font-size: 1rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.menu a:hover {
+  color: #ffbf00;
+  text-decoration: underline;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+}
+
+.burger {
+  width: 30px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.burger .line {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: #333333;
+  margin-bottom: 5px;
+  transition: 0.2s linear;
+}
+.burger {
+  display: none;
+}
+
+.cart {
+  width: 50px;
+  height: auto;
+  cursor: pointer;
+}
+/* Responsivt menu design for skærme mindre end 800px */
+@media screen and (max-width: 800px) {
+  .menu {
+    display: none;
+  }
+  .burger {
+    display: block;
+    background-color: transparent;
+    border: 0;
+  }
+  .burger.active .line:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+    transition: 0.2s linear;
+  }
+
+  .burger.active .line:nth-child(2) {
+    opacity: 0;
+    transition: 0.15s linear;
+  }
+
+  .burger.active .line:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+    transition: 0.2s linear;
+  }
+
+  nav.active .menu {
+    display: block;
+    background-color: #ffffff;
+    position: absolute;
+    top: 94px;
+    left: 0;
+    width: 100%;
+    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+    z-index: 1;
+  }
+
+  nav.active .menu li {
+    margin: 10px 20px;
+  }
+
+  nav.active .menu a {
+    font-size: 24px;
+  }
+}
+
+/**************** styling af footer ******************/
+.footer {
+  display: flex; /* læg venstre og højre side ved siden af hinanden */
+  justify-content: space-between; /* skub dem ud i hver sin side */
+  align-items: flex-start; /* topjustér dem */
+  box-sizing: border-box; /* sørger for padding ikke laver ekstra bredde */
+  padding: 2rem 1rem; /* 2rem = luft oppe og nede, 2rem = luft til venstre og højre  */
+  color: white;
+}
+
+/* VENSTRE SIDE */
+.footer_left {
+  max-width: 300px;
+}
+
+.footer_left h2 img {
+  width: 250px;
+  height: auto;
+}
+
+/* QUICK LINKS */
+.quick-links {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+}
+.quick-links li {
+  margin-bottom: 0.5rem;
+}
+.quick-links a {
+  color: white;
+  text-decoration: none;
+}
+.quick-links a:hover {
+  color: #ffbf00;
+  text-decoration: underline;
+}
+
+.footer_left p {
+  color: white;
+}
+
+/* SOCIALS (ikoner + tekst på linje) */
+.socials {
+  display: flex;
+  flex-direction: column; /* stabler hver “ikon + tekst”-linje */
+  gap: 0.5rem; /* luft mellem linjerne */
+  margin-top: 10rem;
+}
+
+.socials div {
+  display: flex;
+  align-items: center; /* ikon og tekst på linje */
+  gap: 0.5rem;
+}
+
+.socials img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+/* HØJRE SIDE */
+
+.footer_right {
+  text-align: right;
+}
+
+.footer_right img {
+  width: 250px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin-left: auto; /* skubber logoet til højre */
+}
+
+.footer_right p {
+  position: relative;
+  top: 15px;
+  margin-right: 15px;
+  color: white;
+}
+
+/**************** styling af index.html ******************/
+
+/* grid til new in sektionen */
+.grid_1-1 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.grid_1-1 div {
+  place-self: center;
+}
+/* billederne i grid_1-1 i new in sektionen */
+.grid_1-1 img {
+  max-width: 180px;
+  height: auto;
+  background-color: white; /* fyldt hvid baggrund */
+}
+/* skjuler de ekstra billeder og tekst på phone, som skal vises på web */
+.billede_web {
+  display: none;
+}
+
+.tekst_web {
+  display: none;
+}
+
+.grid_1-2 {
+  display: flex;
+  overflow-x: auto;
+  justify-content: center; /* centrer dem vandret */
+  align-items: center; /* centrer dem lodret (hvis nødvendigt) */
+  gap: 1rem; /* luft mellem billederne */
+  padding: 2rem 1rem;
+}
+
+.grid_1-2 img {
+  max-width: 200px;
+  height: 250px;
+  object-fit: cover;
+}
+
+.grid_1-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  padding: 0.5rem 1rem;
+  margin-bottom: 2rem;
+  align-items: start;
+}
+
+.grid_1-3 img {
+  background-color: white; /* fyldt hvid baggrund */
+  max-width: 180px;
+  height: 200px;
+}
+
+/**************** styling af shop ******************/
+
+.grid_2-1 {
+  display: flex;
+  justify-content: space-between; /* venstre og højre side */
+  align-items: center; /* lodret centreret */
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+.filter_section {
+  display: flex;
+}
+
+.filter_section img {
+  width: 25px;
+  height: 25px;
+  margin-left: 8px;
+  margin-right: 10px;
+}
+
+.filter_tekst {
+  font-family: merriweather, serif;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.all_products {
+  font-family: merriweather, serif;
+  font-size: 1rem;
+  font-weight: bold;
+  margin-right: 10px;
+}
+.filter_section img {
+  filter: brightness(0) invert(1);
+}
+
+.grid_2-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 250px); /* to kolonner med fast bredde */
+  justify-content: center; /* centrerer grid vandret */
+  gap: 20px; /* afstand mellem produkter */
+  margin: 0 auto; /* center grid container */
+}
+
+.grid_2-2 img {
+  background-color: white; /* fyldt hvid baggrund */
+  width: 250px;
+  height: 300px;
+  padding: 10px;
+}
+
+.form_container {
+  background-color: rgb(179, 177, 177);
+}
+
+/**************** styling af about ******************/
+
+.grid_3-1 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  margin-left: 15px;
+  gap: 1rem;
+}
+.about_billede {
+  display: block;
+  margin-left: auto;
+  margin-right: 15px;
+  margin-bottom: 20px;
+  width: 300px;
+  height: auto;
+}
+
+.about_copy {
+  font-family: merriweather, serif;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+/**************** styling af contact ******************/
+
+.mail p {
+  margin: 10px;
+  font-family: merriweather, serif;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+form {
+  display: flex;
+  color: rgb(255, 255, 255);
+  flex-direction: column;
+  max-width: 600px;
+  margin: 10px;
+  gap: 5px;
+  font-family: merriweather, serif;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+form input,
+form textarea {
+  width: 50%;
+  height: 50px;
+  margin: 5px;
+  padding: 0 8px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+.send_button {
+  background-color: rgb(0, 0, 0);
+  color: rgb(255, 255, 255);
+  border: none;
+  border-radius: 2px;
+  padding: 4px 8px;
+  margin: 20px;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: bold;
+  font-family: merriweather, serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
